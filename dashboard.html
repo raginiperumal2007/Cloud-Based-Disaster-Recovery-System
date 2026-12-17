@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cloud Backup Dashboard</title>
+
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <h2>CloudVault</h2>
+
+            <nav>
+                <a href="#" class="active">Dashboard</a>
+                <a href="#">Backup History</a>
+                <a href="#">Storage Usage</a>
+                <a href="#">Settings</a>
+            </nav>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <h1>Dashboard</h1>
+
+            <p>Welcome to your Cloud Backup Management System!</p>
+
+            <!-- Summary Cards -->
+            <section class="cards">
+
+                <div class="card">
+                    <h3>Total Backups</h3>
+                    <h2>25</h2>
+                </div>
+
+                <div class="card">
+                    <h3>Successful Backups</h3>
+                    <h2>20</h2>
+                </div>
+
+                <div class="card">
+                    <h3>Failed Backups</h3>
+                    <h2>2</h2>
+                </div>
+
+                <div class="card">
+                    <h3>Storage Used</h3>
+                    <h2>2.4 GB</h2>
+                </div>
+
+            </section>
+<!-- Backup Status Summary -->
+<section class="status-section">
+
+    <h2>Backup Status Overview</h2>
+
+    <div class="status-cards">
+
+        <div class="status-card completed-card">
+            <h3>Completed</h3>
+            <h2>20</h2>
+        </div>
+
+        <div class="status-card pending-card">
+            <h3>Pending</h3>
+            <h2>3</h2>
+        </div>
+
+        <div class="status-card failed-card">
+            <h3>Failed</h3>
+            <h2>2</h2>
+        </div>
+
+    </div>
+
+</section>
+
+            <!-- Backup History -->
+             
+<!-- Storage Usage Section -->
+
+<section class="storage-section">
+
+    <h2>Storage Usage</h2>
+
+    <div class="storage-info">
+        <span>Storage Used</span>
+        <span id="storageText">2.4 GB / 5 GB</span>
+    </div>
+
+    <div class="progress-container">
+        <div class="progress-bar" id="storageBar"></div>
+    </div>
+
+    <p id="storagePercentage">
+        48% of your storage space is used.
+    </p>
+
+</section>
+
+            
+<section class="backup-section">
+
+    <h2>Recent Backup History</h2>
+    
+<input
+    type="text"
+    id="searchInput"
+    placeholder="Search backup files..."
+>
+
+
+    <table>
+        <thead>
+            <tr>
+                <th>File Name</th>
+                <th>Backup Date</th>
+                <th>File Size</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody id="backupTable">
+
+            <tr>
+                <td>Project_Report.pdf</td>
+                <td>18 Dec 2026</td>
+                <td>2 MB</td>
+                <td><span class="success">Completed</span></td>
+                 <td><button class="restore-btn">Restore</button>
+<button class="delete-btn">Delete</button></td>
+            </tr>
+
+            <tr>
+                <td>College_Photo.png</td>
+                <td>17 Dec 2026</td>
+                <td>5 MB</td>
+                <td><span class="success">Completed</span></td>
+                <td><button class="restore-btn">Restore</button>
+<button class="delete-btn">Delete</button></td>
+            </tr>
+
+            <tr>
+                <td>Assignment.docx</td>
+                <td>16 Dec 2026</td>
+                <td>1 MB</td>
+                <td><span class="pending">Pending</span></td>
+               <td> <button class="restore-btn">Restore</button>
+                 <button class="delete-btn">Delete</button></td>
+            </tr>
+
+        </tbody>
+    </table>
+
+</section>
+
+        </main>
+
+    </div>
+
+    <script src="ui.js"></script>
+
+</body>
+</html>
