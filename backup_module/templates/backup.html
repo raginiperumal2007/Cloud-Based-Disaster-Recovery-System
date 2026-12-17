@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Backup Management</title>
+  <link rel="stylesheet" href="{{ url_for('backup_pages.static', filename='backup.css') }}">
+</head>
+<body>
+  <main>
+    <h1>Backup Management</h1>
+
+    <section class="card">
+      <h2>Create a backup</h2>
+      <p class="hint">Sample values for testing. Later these come from the upload module.</p>
+      <label>File ID <input id="fileId" value="FAKE_ORIGINAL_1"></label>
+      <label>File name <input id="fileName" value="report.pdf"></label>
+      <button id="createBtn">Create backup</button>
+      <p id="message"></p>
+    </section>
+
+    <section class="card">
+      <h2>Backup history</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th><th>File</th><th>Status</th>
+            <th>Backup file ID</th><th>Created</th><th>Error</th>
+          </tr>
+        </thead>
+        <tbody id="backupRows"></tbody>
+      </table>
+      <p id="emptyMsg" hidden>No backups yet.</p>
+    </section>
+  </main>
+
+  <script>
+    const rows = document.getElementById("backupRows");
+    const emptyMsg = document.getElementById("emptyMsg");
+    const message = document.getElementById("message");
+
+    function addCell(tr, text) {
+      const td = document.createElement("td");
+      td.textContent = text ?? "";
+      tr.appendChild(td);
+    }
+
+    async function loadBackups() {
+      const res = await fetch("/api/backups");
+      const backups = await res.json();
+      rows.innerHTML = "";
+      emptyMsg.hidden = backups.length > 0;
+
+      backups.forEach(function (b) {
+        const tr = document.createElement("tr");
+        addCell(tr, b.id);
+        addCell(tr, b.original_file_name);
+
+        const statusTd = document.createElement("td");
+        const badge = document.createElement("span");
+        badge.className = "badge " + b.status;
+        badge.textContent = b.status.replace("_", " ");
+        statusTd.appendChild(badge);
+        tr.appendChild(statusTd);
+
+        addCell(tr, b.backup_file_id);
+        addCell(tr, b.created_at);
+        addCell(tr, b.error_message);
+        rows.appendChild(tr);
+      });
+    }
+
+    async function createBackup() {
+      message.className = "";
+      message.textContent = "Creating backup...";
+
+      const res = await fetch("/api/backups", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          file_id: document.getElementById("fileId").value,
+          file_name: document.getElementById("fileName").value
+        })
+      });
+      const data = await res.json();
+
+      if (res.ok) {
+        message.className = "ok";
+        message.textContent = "Backup completed.";
+      } else {
+        message.className = "bad";
+        message.textContent = "Backup failed: " + (data.error_message || data.error);
+      }
+      loadBackups();
+    }
+
+    document.getElementById("createBtn").addEventListener("click", createBackup);
+    loadBackups();
+  </script>
+</body>
+</html>

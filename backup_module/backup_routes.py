@@ -1,9 +1,16 @@
-from flask import Blueprint, jsonify, request
+from flask import Blueprint, jsonify, render_template, request
 
 from backup_module import backup_history, backup_service
 from backup_module.backup import FakeDrive
 
 backup_bp = Blueprint("backup", __name__, url_prefix="/api")
+pages_bp = Blueprint(
+    "backup_pages",
+    __name__,
+    template_folder="templates",
+    static_folder="static",
+    static_url_path="/backup-static",
+)
 drive = FakeDrive()
 
 
@@ -38,3 +45,8 @@ def get_backup_route(backup_id):
     if backup is None:
         return jsonify({"error": "Backup not found"}), 404
     return jsonify(backup)
+
+
+@pages_bp.route("/backup")
+def backup_page():
+    return render_template("backup.html")
