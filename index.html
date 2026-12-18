@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DR Backup System</title>
+  <script src="auth.js"></script>
+  <script>
+    // Start page: go to dashboard if logged in, otherwise to login
+    if (sessionStorage.getItem(SESSION_KEY)) {
+      window.location.replace("dashboard.html");
+    } else {
+      window.location.replace("login.html");
+    }
+  </script>
+</head>
+<body></body>
+</html>
