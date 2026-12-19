@@ -1,0 +1,189 @@
+{
+  "generatedAt": "2026-12-19T05:42:54.987Z",
+  "browser": "Chromium (headless, Playwright 1.66.1)",
+  "total": 30,
+  "passed": 30,
+  "failed": 0,
+  "results": [
+    {
+      "id": "E2E-01",
+      "title": "Existing signup -> login -> dashboard flow still works and shows name/email/Logout",
+      "status": "passed",
+      "ms": 1698
+    },
+    {
+      "id": "E2E-02",
+      "title": "Dashboard shows the new Files & Cloud Storage card with a working link",
+      "status": "passed",
+      "ms": 283
+    },
+    {
+      "id": "E2E-03",
+      "title": "files.html loads for a logged-in user with name, storage badge and upload rules",
+      "status": "passed",
+      "ms": 405
+    },
+    {
+      "id": "E2E-04",
+      "title": "Upload a valid file: progress item completes, file is listed, stats update",
+      "status": "passed",
+      "ms": 586
+    },
+    {
+      "id": "E2E-05",
+      "title": "Upload with description and tags: both are shown in the list",
+      "status": "passed",
+      "ms": 225
+    },
+    {
+      "id": "E2E-06",
+      "title": "Client-side validation rejects a .exe instantly with a clear message; nothing is uploaded",
+      "status": "passed",
+      "ms": 374
+    },
+    {
+      "id": "E2E-07",
+      "title": "Empty file is rejected client-side",
+      "status": "passed",
+      "ms": 85
+    },
+    {
+      "id": "E2E-08",
+      "title": "Server-side validation: a fake PDF passes the browser check but is refused by the server with its reason",
+      "status": "passed",
+      "ms": 402
+    },
+    {
+      "id": "E2E-09",
+      "title": "Several files at once are uploaded one after another and all complete",
+      "status": "passed",
+      "ms": 158
+    },
+    {
+      "id": "E2E-10",
+      "title": "Drag & drop onto the drop zone uploads the file",
+      "status": "passed",
+      "ms": 100
+    },
+    {
+      "id": "E2E-11",
+      "title": "Upload progress bar advances (0-100%) while a 12 MB file is sent over a throttled connection",
+      "status": "passed",
+      "ms": 4955
+    },
+    {
+      "id": "E2E-12",
+      "title": "Search narrows the list; clearing the search restores it",
+      "status": "passed",
+      "ms": 1049
+    },
+    {
+      "id": "E2E-13",
+      "title": "Type filter and sort (largest first) work",
+      "status": "passed",
+      "ms": 2106
+    },
+    {
+      "id": "E2E-14",
+      "title": "Pagination: 10 per page; with 11+ files the Next/Previous buttons navigate",
+      "status": "passed",
+      "ms": 1076
+    },
+    {
+      "id": "E2E-14b",
+      "title": "Out-of-order responses: a slow old search result must not overwrite the newest list",
+      "status": "passed",
+      "ms": 2126
+    },
+    {
+      "id": "E2E-14c",
+      "title": "'Clear finished' removes completed/rejected items from the upload queue",
+      "status": "passed",
+      "ms": 57
+    },
+    {
+      "id": "E2E-15",
+      "title": "Edit metadata dialog: rename, change description and tags; validation blocks an empty name",
+      "status": "passed",
+      "ms": 1353
+    },
+    {
+      "id": "E2E-16",
+      "title": "Download returns a file with exactly the same bytes that were uploaded",
+      "status": "passed",
+      "ms": 1393
+    },
+    {
+      "id": "E2E-17",
+      "title": "Delete: Cancel keeps the file, Confirm removes it and updates list and stats",
+      "status": "passed",
+      "ms": 1153
+    },
+    {
+      "id": "E2E-18",
+      "title": "Backup records panel shows the records created by the uploads (GET /api/backups)",
+      "status": "passed",
+      "ms": 481
+    },
+    {
+      "id": "E2E-19",
+      "title": "XSS: HTML in a file name and description is shown as text and never executed",
+      "status": "passed",
+      "ms": 117
+    },
+    {
+      "id": "E2E-20",
+      "title": "No JavaScript errors were raised in the browser during the whole session",
+      "status": "passed",
+      "ms": 1
+    },
+    {
+      "id": "E2E-21",
+      "title": "A second user sees none of the first user's files (isolation in the UI)",
+      "status": "passed",
+      "ms": 1918
+    },
+    {
+      "id": "E2E-22",
+      "title": "Logout from the file page returns to login, and files.html is then protected",
+      "status": "passed",
+      "ms": 145
+    },
+    {
+      "id": "E2E-23",
+      "title": "Opening files.html without logging in redirects to login (page protection)",
+      "status": "passed",
+      "ms": 305
+    },
+    {
+      "id": "E2E-24",
+      "title": "Existing login page still rejects a wrong password with its own message",
+      "status": "passed",
+      "ms": 203
+    },
+    {
+      "id": "E2E-25",
+      "title": "Backup API down: the upload still succeeds, shows 'Backup not linked' + a Link backup button",
+      "status": "passed",
+      "ms": 2389
+    },
+    {
+      "id": "E2E-26",
+      "title": "Server unreachable: the page shows a clear 'cannot reach the server' message instead of failing silently",
+      "status": "passed",
+      "ms": 1839
+    },
+    {
+      "id": "E2E-27",
+      "title": "Mobile layout (375px wide): no horizontal page scrolling and controls are visible",
+      "status": "passed",
+      "ms": 2166
+    },
+    {
+      "id": "E2E-28",
+      "title": "Keyboard access: the drop zone is focusable and Enter / Space activate the file picker",
+      "status": "passed",
+      "ms": 1793
+    }
+  ]
+}

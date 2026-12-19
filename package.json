@@ -1,0 +1,39 @@
+{
+  "name": "cloud-based-disaster-recovery-system",
+  "version": "1.0.0",
+  "description": "Cloud-Based Disaster Recovery & Backup Management System",
+  "private": true,
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node --watch backend/server.js",
+    "test": "jest --runInBand",
+    "test:unit": "jest --runInBand tests/unit",
+    "test:api": "jest --runInBand tests/api",
+    "test:e2e": "node tests/e2e/run-e2e.js",
+    "test:report": "node tests/generate-report.js",
+    "drive:auth": "node backend/scripts/get-drive-refresh-token.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "googleapis": "^144.0.0",
+    "multer": "^2.5.0"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "playwright": "^1.66.1",
+    "supertest": "^7.0.0"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "testMatch": [
+      "**/tests/unit/**/*.test.js",
+      "**/tests/api/**/*.test.js"
+    ],
+    "testTimeout": 20000
+  }
+}
