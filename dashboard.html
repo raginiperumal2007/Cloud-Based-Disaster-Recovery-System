@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Protected Page - DR Backup System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="card">
+    <h1>Protected Page</h1>
+    <p class="subtitle">Only logged-in users can see this.</p>
+
+    <div class="info">
+      <p><strong>Name:</strong> <span id="userName"></span></p>
+      <p><strong>Email:</strong> <span id="userEmail"></span></p>
+    </div>
+
+    <p style="font-size:14px;color:#6b7280;">
+      This is a placeholder. The real dashboard is built by another team member.
+    </p>
+
+    <button class="logout" id="logoutBtn">Logout</button>
+  </div>
+
+  <script src="auth.js"></script>
+  <script>
+    // PAGE PROTECTION: if not logged in, this sends the visitor to login.html
+    const user = requireLogin();
+    if (user) {
+      document.getElementById("userName").textContent = user.name;
+      document.getElementById("userEmail").textContent = user.email;
+    }
+    document.getElementById("logoutBtn").addEventListener("click", logout);
+  </script>
+  <script src="files-utils.js"></script>
+  <script src="files-widget.js"></script>
+</body>
+</html>

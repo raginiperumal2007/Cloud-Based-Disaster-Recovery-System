@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Files &amp; Cloud Storage - DR Backup System</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="files.css">
+</head>
+<body class="fm-body">
+  <main class="fm-wrap">
+
+    <!-- Header -->
+    <section class="card fm-card fm-hero">
+      <div class="fm-header">
+        <div>
+          <p class="fm-eyebrow">DISASTER RECOVERY WORKSPACE</p>
+          <h1>Files &amp; Cloud Storage</h1>
+          <p class="fm-hero-subtitle">Keep important files organized, protected, and ready to recover.</p>
+          <p class="fm-identity">
+            Signed in as <strong id="userName"></strong> (<span id="userEmail"></span>)
+            <span class="fm-identity-divider" aria-hidden="true">&middot;</span>
+            Storage <span id="storageBadge" class="fm-badge muted">checking...</span>
+          </p>
+        </div>
+        <div class="fm-header-actions">
+          <a class="fm-btn secondary" href="dashboard.html">&larr; Dashboard</a>
+          <button type="button" class="fm-btn danger" id="logoutBtn">Logout</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="fm-storage-notice" id="storageNotice" hidden aria-live="polite">
+      <div class="fm-storage-icon" aria-hidden="true">i</div>
+      <div>
+        <strong>Files are currently saved on this server</strong>
+        <p>Google Drive is not connected. Local storage works normally, but files are not being sent to Drive.</p>
+        <details>
+          <summary>How to connect Google Drive</summary>
+          <p>Configure <code>GOOGLE_CLIENT_ID</code> and <code>GOOGLE_CLIENT_SECRET</code> in your server's <code>.env</code>, then run <code>npm run drive:auth</code> to obtain <code>GOOGLE_REFRESH_TOKEN</code>. Restart the server after setup. Never share these credentials in chat or commit them.</p>
+        </details>
+      </div>
+    </aside>
+
+    <!-- Statistics -->
+    <section class="card fm-card fm-stats-card" aria-label="Storage statistics">
+      <div class="fm-stats" id="stats">
+        <div class="fm-stat"><div class="n" id="statFiles">-</div><div class="l">Files</div></div>
+        <div class="fm-stat"><div class="n" id="statSize">-</div><div class="l">Total size</div></div>
+        <div class="fm-stat"><div class="n" id="statLinked">-</div><div class="l">Linked to backups</div></div>
+        <div class="fm-stat"><div class="n" id="statFailed">-</div><div class="l">Failed uploads</div></div>
+      </div>
+    </section>
+
+    <!-- Upload -->
+    <section class="card fm-card">
+      <div class="fm-section-heading">
+        <div>
+          <p class="fm-kicker">ADD TO YOUR VAULT</p>
+          <h2>Upload files</h2>
+        </div>
+        <span class="fm-section-note">Secure, validated uploads</span>
+      </div>
+      <div class="fm-drop" id="dropZone" tabindex="0" role="button" aria-label="Choose files to upload or drop them here">
+        <p style="margin:0;"><strong>Click to choose files</strong> or drag &amp; drop them here</p>
+        <p class="fm-hint" id="limitsHint">Loading upload rules...</p>
+      </div>
+      <input type="file" id="fileInput" multiple hidden>
+
+      <div class="fm-row">
+        <div>
+          <label for="uploadDescription">Description (optional)</label>
+          <input type="text" id="uploadDescription" maxlength="500" placeholder="e.g. Nightly database dump">
+        </div>
+        <div>
+          <label for="uploadTags">Tags (optional, comma separated)</label>
+          <input type="text" id="uploadTags" placeholder="e.g. database, production">
+        </div>
+      </div>
+
+      <div style="margin-top:12px;"><button type="button" class="fm-btn secondary small" id="clearFinishedBtn" hidden>Clear finished</button></div>
+      <ul class="fm-queue" id="queue" aria-live="polite"></ul>
+    </section>
+
+    <!-- File list -->
+    <section class="card fm-card">
+      <div class="fm-header" style="margin-bottom:12px;">
+        <h2 style="margin:0;font-size:18px;">My files</h2>
+        <button type="button" class="fm-btn secondary small" id="refreshBtn">Refresh</button>
+      </div>
+
+      <div class="fm-toolbar">
+        <div>
+          <label for="searchBox">Search</label>
+          <input type="search" id="searchBox" placeholder="Name, description or tag">
+        </div>
+        <div>
+          <label for="statusFilter">Status</label>
+          <select id="statusFilter">
+            <option value="">All</option>
+            <option value="completed">Completed</option>
+            <option value="uploading">Uploading</option>
+            <option value="failed">Failed</option>
+          </select>
+        </div>
+        <div>
+          <label for="typeFilter">Type</label>
+          <select id="typeFilter"><option value="">All types</option></select>
+        </div>
+        <div>
+          <label for="sortSelect">Sort by</label>
+          <select id="sortSelect">
+            <option value="createdAt:desc">Newest first</option>
+            <option value="createdAt:asc">Oldest first</option>
+            <option value="name:asc">Name A-Z</option>
+            <option value="name:desc">Name Z-A</option>
+            <option value="size:desc">Largest first</option>
+            <option value="size:asc">Smallest first</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="fm-table-wrap">
+        <table class="fm-table">
+          <thead>
+            <tr><th>File</th><th>Size</th><th>Uploaded</th><th>Status</th><th>Backup</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="fileRows"></tbody>
+        </table>
+      </div>
+      <div class="fm-pager">
+        <span id="pageInfo"></span>
+        <span>
+          <button type="button" class="fm-btn secondary small" id="prevBtn">Previous</button>
+          <button type="button" class="fm-btn secondary small" id="nextBtn">Next</button>
+        </span>
+      </div>
+    </section>
+
+    <!-- Backup records (teammate's Backup API) -->
+    <section class="card fm-card">
+      <div class="fm-header" style="margin-bottom:12px;">
+        <div>
+          <h2 style="margin:0;font-size:18px;">Backup records</h2>
+          <p class="fm-hint" style="margin:2px 0 0;">Read from the Backup API (<code>GET /api/backups</code>)</p>
+        </div>
+        <button type="button" class="fm-btn secondary small" id="refreshBackupsBtn">Refresh</button>
+      </div>
+      <div class="fm-table-wrap">
+        <table class="fm-table">
+          <thead><tr><th>Name</th><th>Backup ID</th><th>Status</th><th>Created</th></tr></thead>
+          <tbody id="backupRows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Edit metadata dialog -->
+  <dialog class="fm-dialog" id="editDialog" aria-labelledby="editTitle">
+    <form method="dialog" id="editForm" novalidate>
+      <h2 id="editTitle">Edit file details</h2>
+      <label for="editName">Name</label>
+      <input type="text" id="editName" maxlength="150" required>
+      <label for="editDesc">Description</label>
+      <textarea id="editDesc" maxlength="500"></textarea>
+      <label for="editTags">Tags (comma separated, max 10)</label>
+      <input type="text" id="editTags">
+      <div class="fm-form-error" id="editError" role="alert"></div>
+      <div class="fm-dialog-actions">
+        <button type="button" class="fm-btn secondary" id="editCancel">Cancel</button>
+        <button type="submit" class="fm-btn" id="editSave">Save changes</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Delete confirmation dialog -->
+  <dialog class="fm-dialog" id="deleteDialog" aria-labelledby="deleteTitle">
+    <h2 id="deleteTitle">Delete file?</h2>
+    <p id="deleteText" style="margin:0;font-size:14px;"></p>
+    <div class="fm-form-error" id="deleteError" role="alert"></div>
+    <div class="fm-dialog-actions">
+      <button type="button" class="fm-btn secondary" id="deleteCancel">Cancel</button>
+      <button type="button" class="fm-btn danger" id="deleteConfirm">Delete</button>
+    </div>
+  </dialog>
+
+  <div class="fm-toasts" id="toasts" aria-live="polite"></div>
+
+  <script src="auth.js"></script>
+  <script src="files-utils.js"></script>
+  <script src="files.js"></script>
+</body>
+</html>
